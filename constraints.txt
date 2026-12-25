@@ -1,0 +1,5 @@
+# Keep the CUDA build of PyTorch that ships in the base image.
+# Without these pins, pip may replace it while installing silma_tts.
+torch==2.7.1
+torchvision==0.22.1
+torchaudio==2.7.1
