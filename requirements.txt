@@ -1,2 +1,0 @@
-silma_tts==1.0.5
-runpod==2.5.0

@@ -1,0 +1,4 @@
+# Direct dependencies. Edit this file, then regenerate requirements.lock (command in its header).
+silma_tts==1.0.5
+# runpod 2.x cannot be installed together with silma_tts (tqdm conflict); 1.10 has everything the worker uses.
+runpod>=1.10,<2
