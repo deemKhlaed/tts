@@ -10,14 +10,19 @@ ENV DEBIAN_FRONTEND=noninteractive \
     DEFAULT_CFG=2.0
 
 # ffmpeg: pydub reads the reference audio through it. libsndfile1: soundfile.
+# build-essential: cdifflib (needed by nemo_text_processing) ships only as C source.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ffmpeg libsndfile1 \
+    && apt-get install -y --no-install-recommends ffmpeg libsndfile1 build-essential \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
-COPY requirements.txt constraints.txt ./
-RUN pip install -r requirements.txt -c constraints.txt
+# requirements.lock pins every package to an exact version that was resolved in advance,
+# so pip installs them directly with no dependency search. (Letting pip resolve
+# silma_tts's unpinned dependencies backtracks for over 30 minutes.)
+# torch, torchvision, torchaudio and the CUDA libraries are left out: the base image has them.
+COPY requirements.lock ./
+RUN pip install --no-deps -r requirements.lock
 
 COPY silma_worker.py prewarm.py handler.py ./
 COPY voices/ ./voices/
